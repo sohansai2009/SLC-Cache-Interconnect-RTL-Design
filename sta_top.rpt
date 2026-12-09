@@ -1,0 +1,612 @@
+Warning 198: reports/slc_interconnect_with_skid_buffers_netlist.v line 360996, module slc_data_array not found. Creating black box for \gen_slice_bank[0].u_bank.dut_data_array .
+
+===== Worst 10 setup paths (distinct endpoints) =====
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_valid_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   17.785    0.005    0.025    0.789 v l3_req_write_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.651    0.022    0.037    0.826 ^ l3_main_kill_AND3_X1_A2_ZN_NOR3_X1_A3_ZN_OR2_X1_A2_ZN_AOI21_X1_B1/ZN (AOI21_X1)
+     1    1.062    0.010    0.011    0.837 v gen_req_skid[2].u_req_skid.main_req_valid_DFF_X1_Q_D_NOR2_X1_ZN/ZN (NOR2_X1)
+                   0.010    0.000    0.837 v gen_req_skid[2].u_req_skid.main_req_valid_DFF_X1_Q/D (DFF_X1)
+                                     0.837   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.837   data arrival time
+---------------------------------------------------------------------------------
+                                     0.072   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[0]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[9]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[0]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[0]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[0]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[10]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[10]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[10]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[10]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[11]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[11]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[11]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[11]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[12]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[12]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[12]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[12]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[13]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[13]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[13]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[13]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[14]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[14]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[14]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[14]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[15]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[15]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[15]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[15]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[16]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[16]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[16]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[16]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+Startpoint: gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_req_skid[2].u_req_skid.main_req_wdata[17]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/CK (DFF_X1)
+    11   24.500    0.059    0.137    0.137 ^ gen_req_skid[1].u_req_skid.main_req_valid_DFF_X1_Q/Q (DFF_X1)
+     2    6.640    0.019    0.026    0.163 v u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2/ZN (NAND2_X2)
+     4    6.805    0.040    0.067    0.231 ^ u_xbar.outstanding[1]_DFF_X1_Q_QN_NAND2_X2_A2_ZN_NOR3_X2_A3_1/ZN (NOR3_X2)
+     2    4.638    0.015    0.027    0.258 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NAND2_X1_ZN/ZN (NAND2_X1)
+     3    6.455    0.023    0.038    0.296 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B2_OAI21_X1_ZN_B1_NOR2_X2_A2/ZN (NOR2_X2)
+     4    5.894    0.015    0.020    0.316 v u_xbar.last_served[2][3]_NOR2_X1_A1_ZN_AOI211_X2_C1/ZN (AOI211_X2)
+     1    1.647    0.015    0.026    0.342 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN_B1_NAND4_X1_ZN/ZN (NAND4_X1)
+     1    1.535    0.013    0.015    0.358 v u_xbar.last_gnt[2][2]_AOI21_X1_B1_A_AOI21_X1_ZN/ZN (AOI21_X1)
+     5    7.465    0.048    0.070    0.428 ^ u_xbar.last_gnt[2][2]_AOI21_X1_B1/ZN (AOI21_X1)
+     1    0.900    0.015    0.022    0.450 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z_B_OAI21_X1_ZN/ZN (OAI21_X1)
+     1    1.572    0.010    0.060    0.510 v l3_req_xbar_accepted_AND2_X2_ZN_A2_MUX2_X1_Z/Z (MUX2_X1)
+     5    9.189    0.009    0.035    0.545 v l3_req_xbar_accepted_AND2_X2_ZN/ZN (AND2_X2)
+     1    1.671    0.014    0.022    0.568 ^ l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1_A_OAI21_X2_ZN/ZN (OAI21_X2)
+     2    7.244    0.023    0.032    0.599 v l3_skid_kill_AND3_X1_A3_ZN_OAI21_X1_B1/ZN (OAI21_X1)
+     2    4.955    0.025    0.053    0.653 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2/ZN (NOR3_X4)
+     3    9.325    0.009    0.028    0.681 ^ l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1/ZN (OR2_X4)
+     1   10.997    0.013    0.010    0.691 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1/ZN (NOR2_X4)
+     8  134.867    0.012    0.038    0.729 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A/Z (BUF_X16)
+    10  100.778    0.010    0.035    0.764 v l3_req_valid_NAND2_X1_A1_ZN_NOR3_X4_A2_ZN_OR2_X4_A1_ZN_NOR2_X4_A1_ZN_BUF_X16_A_Z_BUF_X16_A/Z (BUF_X16)
+    10   18.055    0.005    0.025    0.789 v l3_req_wdata[19]_MUX2_X1_B_1_Z_MUX2_X1_B_S_BUF_X16_Z/Z (BUF_X16)
+     1    1.062    0.009    0.043    0.832 v l3_req_wdata[17]_MUX2_X1_B_1_Z_MUX2_X1_B/Z (MUX2_X1)
+                   0.009    0.000    0.832 v gen_req_skid[2].u_req_skid.main_req_wdata[17]_DFF_X1_Q/D (DFF_X1)
+                                     0.832   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ gen_req_skid[2].u_req_skid.main_req_wdata[17]_DFF_X1_Q/CK (DFF_X1)
+                           -0.041    0.909   library setup time
+                                     0.909   data required time
+---------------------------------------------------------------------------------
+                                     0.909   data required time
+                                    -0.832   data arrival time
+---------------------------------------------------------------------------------
+                                     0.077   slack (MET)
+
+
+max_delay/setup group clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+gen_req_skid[2].u_req_skid.main_req_valid_DFF_X1_Q/D (DFF_X1)    0.91    0.84    0.07 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[0]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[10]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[11]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[12]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[13]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[14]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[15]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[16]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[17]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[18]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[19]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[1]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[2]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[3]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[4]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[5]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[6]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[7]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[8]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wdata[9]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[10]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[11]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[12]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[13]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[14]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[15]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[16]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[17]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[18]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[19]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[20]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[21]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[22]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[23]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[24]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[25]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[26]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[27]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[28]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[29]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[30]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[31]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[32]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[33]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[34]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[35]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[36]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[37]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+gen_req_skid[2].u_req_skid.main_req_wstrb[38]_DFF_X1_Q/D (DFF_X1)    0.91    0.83    0.08 (MET)
+
+
+===== Worst hold path =====
+Startpoint: gen_slice_bank[1].u_slice.b_wdata_reg[0]_DFF_X1_Q
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: gen_slice_bank[1].u_bank.w_data_reg[0]_DFF_X1_Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ gen_slice_bank[1].u_slice.b_wdata_reg[0]_DFF_X1_Q/CK (DFF_X1)
+   0.079    0.079 v gen_slice_bank[1].u_slice.b_wdata_reg[0]_DFF_X1_Q/Q (DFF_X1)
+   0.000    0.079 v gen_slice_bank[1].u_bank.w_data_reg[0]_DFF_X1_Q/D (DFF_X1)
+            0.079   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.050    0.050   clock uncertainty
+   0.000    0.050   clock reconvergence pessimism
+            0.050 ^ gen_slice_bank[1].u_bank.w_data_reg[0]_DFF_X1_Q/CK (DFF_X1)
+   0.002    0.052   library hold time
+            0.052   data required time
+-----------------------------------------------------------
+            0.052   data required time
+           -0.079   data arrival time
+-----------------------------------------------------------
+            0.028   slack (MET)
+
+
+
+===== Summary =====
+wns max 0.00
+tns max 0.00
+worst slack max 0.07
+worst slack min 0.03
+
+===== Power summary (vectorless) =====
+Warning 2402: power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             8.15e-02   4.44e-03   3.21e-03   8.91e-02  83.3%
+Combinational          9.03e-03   5.39e-03   2.81e-03   1.72e-02  16.1%
+Clock                  1.30e-04   5.13e-04   9.76e-07   6.44e-04   0.6%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  9.06e-02   1.03e-02   6.02e-03   1.07e-01 100.0%
+                          84.7%       9.7%       5.6%

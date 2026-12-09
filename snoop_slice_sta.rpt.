@@ -1,0 +1,136 @@
+Annotated 13614 pin activities.
+
+===== Worst setup path (any) =====
+Startpoint: _14767_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _14747_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _14767_/CK (DFF_X1)
+    85  138.463    0.319    0.410    0.410 ^ _14767_/Q (DFF_X1)
+     1    1.488    0.077    0.052    0.462 v _11155_/ZN (AOI222_X1)
+     1    1.658    0.027    0.050    0.512 ^ _11156_/ZN (NAND4_X1)
+     1    2.368    0.063    0.019    0.531 v _11157_/ZN (AOI211_X1)
+     1    1.490    0.036    0.062    0.593 v _11158_/ZN (XNOR2_X1)
+     1    0.924    0.035    0.075    0.668 ^ _11161_/ZN (NOR4_X1)
+     1    1.650    0.012    0.062    0.730 ^ _11212_/ZN (AND4_X1)
+     2    2.820    0.016    0.025    0.754 v _11213_/ZN (NAND3_X1)
+     2    3.253    0.029    0.042    0.796 ^ _11214_/ZN (AOI21_X1)
+     1    1.565    0.012    0.017    0.813 v _11216_/ZN (AOI21_X1)
+     1    1.140    0.030    0.030    0.843 ^ _07407_/ZN (OAI22_X1)
+                   0.030    0.000    0.843 ^ _14747_/D (DFF_X1)
+                                     0.843   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ _14747_/CK (DFF_X1)
+                           -0.037    0.913   library setup time
+                                     0.913   data required time
+---------------------------------------------------------------------------------
+                                     0.913   data required time
+                                    -0.843   data arrival time
+---------------------------------------------------------------------------------
+                                     0.070   slack (MET)
+
+
+
+===== Worst setup path, register to register =====
+Startpoint: _14767_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _14747_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _14767_/CK (DFF_X1)
+    85  138.463    0.319    0.410    0.410 ^ _14767_/Q (DFF_X1)
+     1    1.488    0.077    0.052    0.462 v _11155_/ZN (AOI222_X1)
+     1    1.658    0.027    0.050    0.512 ^ _11156_/ZN (NAND4_X1)
+     1    2.368    0.063    0.019    0.531 v _11157_/ZN (AOI211_X1)
+     1    1.490    0.036    0.062    0.593 v _11158_/ZN (XNOR2_X1)
+     1    0.924    0.035    0.075    0.668 ^ _11161_/ZN (NOR4_X1)
+     1    1.650    0.012    0.062    0.730 ^ _11212_/ZN (AND4_X1)
+     2    2.820    0.016    0.025    0.754 v _11213_/ZN (NAND3_X1)
+     2    3.253    0.029    0.042    0.796 ^ _11214_/ZN (AOI21_X1)
+     1    1.565    0.012    0.017    0.813 v _11216_/ZN (AOI21_X1)
+     1    1.140    0.030    0.030    0.843 ^ _07407_/ZN (OAI22_X1)
+                   0.030    0.000    0.843 ^ _14747_/D (DFF_X1)
+                                     0.843   data arrival time
+
+                   0.000    1.000    1.000   clock clk (rise edge)
+                            0.000    1.000   clock network delay (ideal)
+                           -0.050    0.950   clock uncertainty
+                            0.000    0.950   clock reconvergence pessimism
+                                     0.950 ^ _14747_/CK (DFF_X1)
+                           -0.037    0.913   library setup time
+                                     0.913   data required time
+---------------------------------------------------------------------------------
+                                     0.913   data required time
+                                    -0.843   data arrival time
+---------------------------------------------------------------------------------
+                                     0.070   slack (MET)
+
+
+
+===== Worst hold path =====
+Startpoint: _14221_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _14221_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _14221_/CK (DFF_X1)
+   0.080    0.080 v _14221_/Q (DFF_X1)
+   0.016    0.096 ^ _08043_/ZN (NAND2_X1)
+   0.012    0.108 v _08045_/ZN (OAI21_X1)
+   0.000    0.108 v _14221_/D (DFF_X1)
+            0.108   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.050    0.050   clock uncertainty
+   0.000    0.050   clock reconvergence pessimism
+            0.050 ^ _14221_/CK (DFF_X1)
+   0.002    0.052   library hold time
+            0.052   data required time
+-----------------------------------------------------------
+            0.052   data required time
+           -0.108   data arrival time
+-----------------------------------------------------------
+            0.056   slack (MET)
+
+
+
+===== Summary =====
+wns max 0.00
+tns max 0.00
+worst slack max 0.07
+worst slack min 0.06
+
+===== Power summary =====
+Warning 2402: power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             4.87e-03   1.79e-04   2.33e-04   5.28e-03  85.6%
+Combinational          3.47e-04   1.93e-04   1.18e-04   6.58e-04  10.7%
+Clock                  1.78e-05   2.10e-04   1.20e-07   2.27e-04   3.7%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  5.23e-03   5.82e-04   3.51e-04   6.17e-03 100.0%
+                          84.9%       9.4%       5.7%
+
+===== Top 10 power-consuming cells =====
+Error: sta_slice.tcl, 32 invalid command name "highest_power_instances"

@@ -1,0 +1,18 @@
+
+# Verilator / simulation build output
+obj_*/
+obj_dir/
+*.vcd
+*.fst
+ 
+# Generated synthesis / STA output
+synth/reports/
+*.log
+ 
+# Cell library (download separately)
+synth/lib/*.lib
+ 
+# OS / editor
+.DS_Store
+*.swp
+ 

@@ -193,11 +193,13 @@ The Nangate 45 nm library (`NangateOpenCellLibrary_typical.lib`) is not included
 ## Repository Structure
 
 ```
-├── rtl/          # SystemVerilog sources
-├── tb/           # system and unit testbenches
 ├── synth/
+│   ├── rtl/      # SystemVerilog sources
+│   ├── tb/       # system and unit testbenches
 │   ├── scripts/  # Yosys (.ys), OpenSTA (.tcl), SDC
-│   └── lib/      # Nangate library (not committed)
+│   ├── lib/      # Nangate library (not committed)
+│   └── reports/  # synthesis logs, netlists, STA reports (not committed)
+├── .gitignore
 └── README.md
 ```
 

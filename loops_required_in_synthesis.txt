@@ -1,0 +1,29 @@
+Loop 1: buffer the b_rsp_id_reg nets
+for s in 0 1 2 3; do
+  for b in 0 1; do
+    for p in Q QN; do
+      python3 scripts/buffer_net.py reports/slc_interconnect_buf.v reports/slc_interconnect_buf.v \
+        "gen_slice_bank[$s].u_slice.b_rsp_id_reg[$b]_DFF_X1_Q" $p 64
+    done
+  done
+done
+
+
+
+Loop 2: upsize the one-hot vectors
+for s in 0 1 2 3; do
+  python3 scripts/upsize_inst.py reports/slc_interconnect_with_skid_buffers_netlist.v reports/slc_interconnect_with_skid_buffers_netlist.v \
+    "gen_slice_bank[$s].u_slice.set_vector_one_hot["
+  python3 scripts/upsize_inst.py reports/slc_interconnect_with_skid_buffers_netlist.v reports/slc_interconnect_with_skid_buffers_netlist.v \
+    "gen_slice_bank[$s].u_bank.set_one_hot_vector["
+done
+
+
+
+Loop3: upsize the addr_reg in u_bank
+for s in 0 1 2 3; do
+  for b in 8 9 10 11 12 13; do
+    python3 scripts/upsize_inst.py reports/slc_interconnect_with_skid_buffers_netlist.v reports/slc_interconnect_with_skid_buffers_netlist.v \
+      "gen_slice_bank[$s].u_bank.addr_reg[$b]"
+  done
+done

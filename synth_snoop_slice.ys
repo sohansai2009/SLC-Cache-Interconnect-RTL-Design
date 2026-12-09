@@ -1,0 +1,16 @@
+# ===== Snoop arbiter synthesis: Nangate 45nm, target 1 GHz =====
+# Run from the synth/ folder:  yosys -l reports/snoop_arb_synth.log scripts/synth_arb.ys
+
+read_liberty -lib lib/NangateOpenCellLibrary_typical.lib
+read_verilog -sv rtl/Snoop_Slice.sv
+hierarchy -check -top snoop_slice
+synth -top snoop_slice -flatten                                   # generic synthesis
+dfflibmap -liberty lib/NangateOpenCellLibrary_typical.lib       # flops -> DFF cells
+# logic -> library cells, aiming for 1000 ps; buffer/upsize/dnsize fix fanout; stime -p prints ABC's estimate
+abc -liberty lib/NangateOpenCellLibrary_typical.lib -D 1000 -script +strash;&get,-n;&fraig,-x;&put;scorr;dc2;dretime;strash;&get,-n;&dch,-f;&nf,{D};&put;buffer,-p;upsize,{D};dnsize,{D};stime,-p
+opt_clean
+hilomap -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z                 # constants -> tie cells
+splitnets -ports                                                # one net per port bit (for STA)
+opt_clean
+stat -liberty lib/NangateOpenCellLibrary_typical.lib            # area report
+write_verilog -noattr -noexpr -nohex -nodec reports/snoop_slice_netlist.v
